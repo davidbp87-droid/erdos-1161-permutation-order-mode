@@ -1,0 +1,5 @@
+second implementation (cycle-type partitions) n<=40: OK
+OEIS A057731 prefix rows n<=4: OK
+CSV consistency + exception list (30 exceptions, 88/118 matches): OK
+negative controls: OK
+ALL CHECKS PASSED
