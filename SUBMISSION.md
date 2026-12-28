@@ -1,58 +1,27 @@
-# Submission — Erdős problem #1161
+# Submission — Erdős #1161 (PARTIAL, finite computation)
 
-Finite computational partial result for Erdős problem #1161: f_k(n) counts
-elements of S_n of order exactly k; for which k is f_k(n) maximal?
-(Beker 2025: max_k f_k(n) ~ (n−1)!, and for large n the maximum is
-attained exactly at the least k≥1 with lcm(1,…,n−k) | k. The problem is
-solved.) This package does **not** solve the problem and claims no
-prize; it gives the exact finite mode table and where it first agrees /
-still disagrees with Beker's k.
+From: David Balsa <davidbp87@gmail.com>
+Consent to publish name and verdict: yes.
+AI disclosure: Muse (Meta) Spark 1.3 produced the computation and text;
+David authorised it and did not personally check the mathematics.
+No peer review. No prize is claimed; #1161's asymptotic question was
+already answered by Beker (arXiv:2510.11698).
 
-## Results (exact big-integer DP)
+Claim. Let f_k(n) count elements of S_n of order k. Extending the exact
+mode table of submission a9o0zx in the same repository (n ≤ 120, 30 exceptions to the Beker
+candidate "least k with lcm(1,…,n−k) ∣ k"), we compute the exact mode
+and runner-up, with exact counts, for every n ≤ 200. There are no
+exceptions in 121 ≤ n ≤ 200: the mode equals the Beker candidate
+throughout that range (e.g. mode(150)=148, probability exactly 1/148;
+mode(200)=198). The last exception up to 200 is n=120. This does not
+prove the threshold is 121; exceptions beyond 200 are not excluded.
 
-`results1161.csv`: for every n≤120, the exact mode k (all ties), exact
-max f_k(n), Beker's k, match flag, ratio max/(n−1)!, DP state count, and
-a total check Σ_k f_k(n)=n!.
+Method. DP over cycle lengths for q_n(L)=f_L(n)/n! in long double
+(orders encoded in 60 unary-exponent bits, lcm = OR; 25.6M states),
+minimum mode/runner relative gap 0.51% on 121..200; reverse-order DP
+reproduces identical top-5 lists; exact top-5 counts by Möbius inversion
+over a_d(n) (order-dividing-d counts); brute-force check n≤8; negative
+control in the verifier. Package: README.md, code/, results/modes.tsv,
+SHA256SUMS.
 
-Headlines:
-- For 3≤n≤120 the mode equals Beker's k for 88 of 118 values of n.
-- Exceptions (mode ≠ Beker k): n = 6, 10, 12, 17, 18, 22–30, 34, 35, 36,
-  42, 43, 44, 46, 47, 48, 54, 60, 67, 72, 84, 90, 120. So agreement is
-  not yet permanent at n=120 (mode 120 vs Beker k=118 there); the longest
-  agreement run in range is n=91..119.
-- max_k f_k(n)/(n−1)! decreases from its peak 2.111… at n=8 toward 1,
-  and is 1.033990 at n=120 — still strictly above 1, as it must be
-  before the asymptotic regime.
-- The mode is unique for every 3≤n≤120 (only tie in range: n=2, k=1,2).
-
-Novelty (dated searches 2026-12-26, not a priority proof): OEIS A057731
-(triangle T(n,k)=f_k(n)) displays rows only to about n=9 and no b-file
-with a mode table was located in its Links; no Zenodo/DataCite or
-erdosproblemaday mode table to n=120 was located, and no December-2026
-claim for it was located (December-2026 Zenodo activity found was on the
-neighbouring #1160). The problem itself is solved by Beker, not open.
-
-## Method
-
-`solve1161.py 120` (Python stdlib, exact integers, ~1 min): DP over the
-cycle containing element 1, dp[s] = {lcm of cycle lengths : count}.
-
-## Verification
-
-`python3 verify.py` (stdlib): second independent implementation via
-cycle-type partitions for n≤40 (mode and max compared); OEIS A057731
-prefix rows; CSV consistency (Σ=n! flags, ratios, Beker k recomputed,
-exception list); negative controls (n=6 mode≠Beker k, f_2(3)=3, ratio
->1 at n=120). See ADVERSARIAL.md.
-
-## Authorship and disclosure
-
-- Submitted by: David Balsa <davidbp87@gmail.com>
-- Consent to publish: yes.
-- AI disclosure: this work was carried out with Muse (Meta) Spark 1.3.
-  David Balsa authorized the work and did not personally check the mathematics.
-- Peer review: none. This is an unrefereed computational partial result;
-  it does not claim a complete solution of the problem or any prize.
-
-Repository (intended; creation blocked by GitHub anti-burst on
-2026-12-26, package local at writing): https://github.com/davidbp87-droid/erdos-1161-permutation-order-mode
+Repository: https://github.com/davidbp87-droid/erdos-1161-permutation-order-mode
